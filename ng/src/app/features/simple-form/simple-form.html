@@ -1,0 +1,22 @@
+<form class="form" #form="ngForm" (ngSubmit)="onSubmit(form)">
+  <h1>Simple form</h1>
+
+  @if (loading()) {
+    <p class="status">Loading…</p>
+  }
+  @if (error(); as message) {
+    <p class="status status-error">{{ message }}</p>
+  }
+
+  <label>
+    Name
+    <input type="text" name="name" [(ngModel)]="name" [disabled]="loading()" required />
+  </label>
+
+  <label>
+    Date
+    <input type="date" name="date" [(ngModel)]="date" [disabled]="loading()" required />
+  </label>
+
+  <button type="submit" [disabled]="loading()">Submit</button>
+</form>
