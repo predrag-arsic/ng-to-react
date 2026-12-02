@@ -70,6 +70,22 @@ body {
   cursor: pointer;
 }
 
-.form button:hover {
+.form button:hover:not(:disabled) {
   background: #1d4ed8;
+}
+
+.form input:disabled,
+.form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.status-error {
+  color: #b91c1c;
 }
